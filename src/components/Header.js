@@ -10,7 +10,7 @@ const Header = () => {
 const styles = StyleSheet.create({
     texto: {
         textAlign: 'center',
-        fontSize: 20,
+        fontSize: 30,
         color: '#fff',
         textTransform: 'uppercase',
         fontWeight: 'bold',

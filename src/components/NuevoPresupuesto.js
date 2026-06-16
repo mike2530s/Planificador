@@ -1,25 +1,6 @@
-import { useState } from "react";
-import { Pressable, Text, TextInput, View, StyleSheet, Alert } from "react-native";
+import { Pressable, Text, TextInput, View, StyleSheet } from "react-native";
 
-const NuevoPresupuesto = () => {
-    const [presupuesto, Setpresupuesto] = useState();
-
-    const handleNuevoPresupuesto = () => {
-        // Convertir presupuesto a número
-        const numeroPresupuesto = Number(presupuesto);
-
-        // presupuesto > 0
-        if (isNaN(numeroPresupuesto) || numeroPresupuesto <= 0) {
-            Alert.alert('Error', 'Presupuesto no válido');
-            return;
-        }
-
-        // consola es un presupuesto valido
-        console.log("es un prespuesto valido");
-        
-        // Alert mandalar una alerta donde es presupuesto valido
-        Alert.alert('Éxito', 'presupuesto valido');
-    };
+const NuevoPresupuesto = ({ presupuesto, setPresupuesto, handleNuevoPresupuesto }) => {
 
     return (
         <View style={style.contenedor}>
@@ -30,7 +11,7 @@ const NuevoPresupuesto = () => {
                 placeholder="Agrega tu presupuesto: Ej. 5000"
                 placeholderTextColor="#bababa"
                 value={presupuesto}
-                onChangeText={Setpresupuesto}
+                onChangeText={setPresupuesto}
             />
             <Pressable style={style.boton} onPressOut={handleNuevoPresupuesto}>
                 <Text style={style.btnText}>Agregar Presupuesto</Text>
@@ -56,8 +37,8 @@ const style = StyleSheet.create({
     },
     label: {
         textAlign: 'center',
-        fontSize: 40,
-        color: "#1048A4", // El mismo azul del fondo general
+        fontSize: 32,
+        color: "#3b82f6",
         marginBottom: 10
     },
     input: {
@@ -69,7 +50,7 @@ const style = StyleSheet.create({
     },
     boton: {
         marginTop: 30,
-        backgroundColor: '#0A2E6B', // Azul aún más oscuro para resaltar
+        backgroundColor: '#1048A4',
         padding: 10,
         borderRadius: 10,
     },
