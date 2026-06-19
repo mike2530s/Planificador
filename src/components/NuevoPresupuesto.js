@@ -11,7 +11,7 @@ const NuevoPresupuesto = ({ presupuesto, setPresupuesto, handleNuevoPresupuesto 
                 placeholder="Agrega tu presupuesto: Ej. 5000"
                 placeholderTextColor="#bababa"
                 value={presupuesto}
-                onChangeText={setPresupuesto}
+                onChangeText={val => setPresupuesto(val.replace(',', ''))}
             />
             <Pressable style={style.boton} onPressOut={handleNuevoPresupuesto}>
                 <Text style={style.btnText}>Agregar Presupuesto</Text>
